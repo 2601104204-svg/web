@@ -1,0 +1,877 @@
+/* Reset & Cozy Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: #f7ede2;
+  background-image:
+    linear-gradient(45deg, #efe2d1 25%, transparent 25%, transparent 75%, #efe2d1 75%, #efe2d1),
+    linear-gradient(45deg, #efe2d1 25%, #f7ede2 25%, #f7ede2 75%, #efe2d1 75%, #efe2d1);
+  background-size: 84px 84px;
+  background-position: 0 0, 42px 42px;
+  color: #5c443c;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .logo, .btn-adopt, .btn-primary, .tag {
+  font-family: "Fredoka", sans-serif;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Active Floating Background Decorations */
+/* Active Floating Background Decorations */
+.deco {
+  position: fixed;
+  display: inline-block; /* Ensures transform animations work on <span> */
+  font-size: 1.8rem;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.85;
+  user-select: none;
+}
+
+.float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.float-fast {
+  animation: floatFast 3.8s ease-in-out infinite;
+}
+
+.s1 { top: 110px; left: 3%; }
+.s2 { top: 440px; right: 3%; }
+.l1 { top: 150px; right: 5%; }
+.l2 { bottom: 140px; left: 4%; }
+.p1 { top: 320px; left: 2%; }
+.p2 { bottom: 220px; right: 4%; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(-8deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0px) rotate(10deg); }
+  50% { transform: translateY(-9px) rotate(-6deg); }
+}
+
+/* Sticky Navbar */
+.navbar {
+  background-color: #fffaf4;
+  border-bottom: 4px solid #dec3a4;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #5c443c;
+  text-decoration: none;
+  background-color: #ffe8a3;
+  padding: 4px 14px;
+  border-radius: 16px;
+  border: 3px solid #5c443c;
+  box-shadow: 0 3px 0 #5c443c;
+}
+
+nav a {
+  text-decoration: none;
+  color: #5c443c;
+  margin-left: 18px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+nav a:hover {
+  background-color: #efe2d1;
+}
+
+/* Hero Banner */
+.hero {
+  padding: 40px 0 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card {
+  background-color: #b5c99a;
+  color: #3d352e;
+  text-align: center;
+  padding: 36px 24px;
+  border-radius: 28px;
+  border: 4px solid #5c443c;
+  box-shadow: 0 8px 0 #5c443c;
+}
+
+.hero-pill {
+  display: inline-block;
+  background-color: #fffaf4;
+  border: 2px solid #5c443c;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  color: #2f2822;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: #ffe8a3;
+  color: #5c443c;
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: 3px solid #5c443c;
+  box-shadow: 0 4px 0 #5c443c;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #5c443c;
+  background-color: #fffaf4;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 1.9rem;
+  text-align: center;
+  margin: 40px 0 26px;
+  color: #5c443c;
+}
+
+/* Adoption Gallery Grid */
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px;
+  margin-bottom: 55px;
+  position: relative;
+  z-index: 1;
+}
+
+.pet-card {
+  background-color: #f3e3ce;
+  border: 4px solid #5c443c;
+  border-radius: 26px;
+  box-shadow: 0 8px 0 #5c443c;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-card:hover,
+.pet-card:focus {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 0 12px 0 #5c443c;
+  outline: none;
+}
+
+.photo-wrapper {
+  position: relative;
+  background-color: #e6d3c1;
+  height: 235px;
+  margin: 14px 14px 0;
+  border-radius: 18px;
+  border: 3px solid #5c443c;
+  overflow: hidden;
+}
+
+.pet-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tag-container {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tag {
+  background-color: #FFF8E7;
+  color: #3d2b24;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 2.5px solid #5c443c;
+  text-align: center;
+}
+
+.tag.dog { background-color: #f2a679; color: #3d2b24; }
+.tag.cat { background-color: #c5e1a5; color: #3d2b24; }
+.tag.puppy { background-color: #d7bde2; color: #3d2b24; }
+.tag.age { background-color: #fff3b0; color: #3d2b24; }
+
+.pet-info {
+  padding: 18px 20px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pet-info h4 {
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+  color: #3d2b24;
+}
+
+.pet-info p {
+  font-size: 0.98rem;
+  color: #5c443c;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.btn-adopt {
+  width: 100%;
+  background-color: #e08e6d;
+  color: #2f221d;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 11px 16px;
+  border-radius: 22px;
+  border: 3px solid #5c443c;
+  box-shadow: 0 4px 0 #5c443c;
+  cursor: pointer;
+  transition: transform 0.12s, background-color 0.15s;
+}
+
+.pet-card:hover .btn-adopt,
+.btn-adopt:hover {
+  background-color: #f2a679;
+}
+
+.pet-card:hover .heart {
+  display: inline-block;
+  animation: pulseHeart 0.7s infinite alternate;
+}
+
+@keyframes pulseHeart {
+  from { transform: scale(1); }
+  to { transform: scale(1.3); }
+}
+
+/* Community Alerts Board */
+.events-section {
+  padding: 10px 0 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.alerts-board {
+  background-color: #e09f7d;
+  border: 4px solid #5c443c;
+  border-radius: 28px;
+  box-shadow: 0 8px 0 #5c443c;
+  padding: 28px;
+}
+
+.board-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #2f221d;
+  margin-bottom: 20px;
+}
+
+.alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.alert-card {
+  background-color: #fffaf4;
+  border: 3px solid #5c443c;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.alert-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: #3d2b24;
+}
+
+.contact-pill {
+  display: inline-block;
+  margin-top: 10px;
+  background-color: #ffe8a3;
+  border: 2px solid #5c443c;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ================= MODAL POP-UP STYLES ================= */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(61, 43, 36, 0.65);
+  z-index: 200;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-box {
+  background-color: #fffaf4;
+  border: 4px solid #5c443c;
+  border-radius: 28px;
+  box-shadow: 0 10px 0 #5c443c;
+  max-width: 780px;
+  width: 100%;
+  padding: 28px;
+  position: relative;
+  animation: popIn 0.22s ease-out;
+  margin: auto;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #ffd6a5;
+  border: 3px solid #5c443c;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #5c443c;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #5c443c;
+}
+
+.modal-close:hover {
+  background-color: #ffadad;
+}
+
+.modal-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.modal-photo {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid #5c443c;
+  background-color: #e6d3c1;
+}
+
+.health-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.h-badge {
+  background-color: #d8f3dc;
+  border: 2px solid #5c443c;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.modal-details h3 {
+  font-size: 1.9rem;
+  margin: 8px 0;
+  color: #3d2b24;
+}
+
+.story {
+  font-size: 0.98rem;
+  margin-bottom: 14px;
+}
+
+.traits-box {
+  background-color: #f3e3ce;
+  border: 2.5px dashed #5c443c;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+/* Adoption Inquiry Form inside Modal */
+.adopt-form {
+  background-color: #f7ede2;
+  border: 3px solid #5c443c;
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adopt-form h4 {
+  font-size: 1.15rem;
+}
+
+.adopt-form input,
+.adopt-form textarea {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 2.5px solid #5c443c;
+  background-color: #ffffff;
+  color: #3d2b24;
+}
+
+.adopt-form input:focus,
+.adopt-form textarea:focus {
+  outline: none;
+  background-color: #fffdf5;
+}
+
+.form-success {
+  background-color: #d8f3dc;
+  border: 2.5px solid #5c443c;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  font-size: 0.98rem;
+}
+
+/* Footer */
+footer {
+  background-color: #5c443c;
+  color: #f7ede2;
+  text-align: center;
+  padding: 26px 20px;
+  font-size: 0.95rem;
+}
+
+/* Responsive Mobile Tweaks */
+@media (max-width: 680px) {
+  .modal-layout {
+    grid-template-columns: 1fr;
+  }
+  .modal-photo {
+    height: 210px;
+  }
+}
+
+
+
+
+/* =========================================
+   MOBILE RESPONSIVE FIXES (Phones & Small Screens)
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. Keep navbar neat and prevent it from covering the hero section */
+  .navbar {
+    position: relative; /* Stops sticky navbar from overlapping hero text */
+    padding: 12px 16px;
+  }
+
+  .nav-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    white-space: nowrap; /* Keeps "PAWS & HOMES" on one line */
+  }
+
+  .nav-content nav {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  /* 2. Add top spacing and readable sizing to the Hero banner */
+  .hero {
+    padding-top: 20px;
+    margin-top: 10px;
+  }
+
+  .hero-card {
+    padding: 28px 18px;
+  }
+
+  .hero-card h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+  }
+
+  /* 3. Stack pet cards and alerts cleanly into 1 column */
+  .pet-grid,
+  .alerts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* 4. Make pet tags solid and easy to read on mobile */
+  .tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background-color: #FFF8E7;
+    color: #3D2B1F;
+    border: 2px solid #3D2B1F;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+}
+/* =========================================
+   LOGIN / SIGN UP / LOGOUT PAGE STYLES
+   ========================================= */
+.auth-wrapper {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  background-color: #f3e3ce;
+  border: 4px solid #5c443c;
+  border-radius: 28px;
+  box-shadow: 0 8px 0 #5c443c;
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.logout-banner {
+  background-color: #d8f3dc;
+  border: 2.5px solid #5c443c;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #2f2822;
+  margin-bottom: 18px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background-color: #e6d3c1;
+  padding: 6px;
+  border-radius: 20px;
+  border: 3px solid #5c443c;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2.5px solid transparent;
+  background: transparent;
+  color: #5c443c;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-tab.active {
+  background-color: #ffe8a3;
+  border-color: #5c443c;
+  box-shadow: 0 3px 0 #5c443c;
+  color: #3d2b24;
+}
+
+.auth-card h2 {
+  font-size: 1.9rem;
+  color: #3d2b24;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  color: #5c443c;
+  margin-bottom: 22px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-group label {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #3d2b24;
+  padding-left: 4px;
+}
+
+.input-group input {
+  font-family: "Nunito", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border: 3px solid #5c443c;
+  background-color: #fffaf4;
+  color: #3d2b24;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.input-group input:focus {
+  outline: none;
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.auth-form .btn-adopt {
+  margin-top: 8px;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 2.5px dashed #dec3a4;
+}
+
+.auth-footer a {
+  color: #5c443c;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.btn-logout-nav {
+  background-color: #ffd6a5;
+  border: 2.5px solid #5c443c;
+  box-shadow: 0 2px 0 #5c443c;
+}
+
+.btn-logout-nav:hover {
+  background-color: #ffadad !important;
+}
+/* =========================================
+   DIGITAL SIGNATURE & AUTH POPUP STYLES
+   ========================================= */
+.signature-section {
+  background-color: #fffaf4;
+  border: 2.5px dashed #5c443c;
+  border-radius: 18px;
+  padding: 14px;
+  margin-top: 4px;
+}
+
+.agreement-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #3d2b24;
+  margin-bottom: 12px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.agreement-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #e08e6d;
+  cursor: pointer;
+}
+
+.sig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.sig-header label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #5c443c;
+}
+
+.btn-clear-sig {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background-color: #ffd6a5;
+  color: #3d2b24;
+  border: 2px solid #5c443c;
+  border-radius: 10px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.btn-clear-sig:hover {
+  background-color: #ffadad;
+}
+
+#sigCanvas {
+  width: 100%;
+  height: 120px;
+  background-color: #ffffff;
+  border: 2.5px solid #5c443c;
+  border-radius: 14px;
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+}
+
+.sig-error {
+  color: #c1121f;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+/* Auth Gate Modal Box */
+.auth-gate-box {
+  max-width: 440px;
+  text-align: center;
+  background-color: #f3e3ce;
+}
+
+.gate-icon {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+}
+
+.auth-gate-box h3 {
+  font-size: 1.75rem;
+  color: #3d2b24;
+  margin-bottom: 8px;
+}
+
+.auth-gate-box p {
+  font-size: 0.98rem;
+  color: #5c443c;
+  margin-bottom: 22px;
+}
+
+.gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gate-actions a {
+  text-decoration: none;
+  text-align: center;
+  width: 100%;
+}
+
+
+
+/* Side-by-side Yes / No buttons for Log Out Confirmation */
+.logout-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.logout-confirm-actions a,
+.logout-confirm-actions button {
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+
+.btn-yes-logout {
+  background-color: #ffadad;
+}
+
+.btn-yes-logout:hover {
+  background-color: #ff8fa3;
+}
